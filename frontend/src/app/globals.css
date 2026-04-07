@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ─── Design Tokens: Organic Brutalism / Digital Curator ────── */
+@theme inline {
+  /* Fonts – injected by next/font/google */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
+
+  /* Surface hierarchy – deep obsidian stack */
+  --color-surface: #131313;
+  --color-surface-lowest: #0e0e0e;
+  --color-surface-low: #1c1b1b;
+  --color-surface-mid: #201f1f;
+  --color-surface-high: #2b2a2a;
+  --color-surface-highest: #353534;
+
+  /* On-surface text – no pure white */
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #c8c5c4;
+  --color-on-surface-dim: #8a8785;
+
+  /* Primary accent */
+  --color-primary: #adc7ff;
+  --color-primary-container: #1a73e8;
+
+  /* Secondary */
+  --color-secondary-container: #1e2a3a;
+  --color-on-secondary-container: #adc7ff;
+
+  /* Structural */
+  --color-outline-variant: #414754;
+
+  /* Status */
+  --color-status-error: #ff7b74;
+  --color-status-success: #7dd6a0;
+  --color-status-warn: #ffc96e;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────── */
+@keyframes agent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(173, 199, 255, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(173, 199, 255, 0);
+  }
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+html {
+  background: #0e0e0e;
+}
+body {
+  background: #131313;
+  color: #e5e2e1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Component Utilities ────────────────────────────────────── */
+
+/* Agent Pulse – glowing orb */
+.agent-pulse {
+  animation: agent-pulse 2s ease-in-out infinite;
+}
+
+/* Signature gradient CTA */
+.btn-gradient {
+  background: linear-gradient(45deg, #adc7ff, #1a73e8);
+}
+.btn-gradient:not(:disabled):hover {
+  background: linear-gradient(45deg, #c0d8ff, #2682f0);
+}
+
+/* Ghost border – outline-variant at 15% opacity */
+.ghost-border {
+  border: 1px solid rgba(65, 71, 84, 0.15);
+}
+
+/* Thin scrollbar for log panels */
+.scrollbar-curator::-webkit-scrollbar {
+  width: 3px;
+}
+.scrollbar-curator::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+.scrollbar-curator::-webkit-scrollbar-thumb {
+  background: #414754;
+  border-radius: 2px;
+}
+
+/* Prose overrides – premium dark reading experience */
+.prose {
+  --tw-prose-body: #e5e2e1;
+  --tw-prose-headings: #adc7ff;
+  --tw-prose-lead: #c8c5c4;
+  --tw-prose-links: #adc7ff;
+  --tw-prose-bold: #e5e2e1;
+  --tw-prose-counters: #8a8785;
+  --tw-prose-bullets: #8a8785;
+  --tw-prose-hr: rgba(65, 71, 84, 0.3);
+  --tw-prose-quotes: #c8c5c4;
+  --tw-prose-quote-borders: #1a73e8;
+  --tw-prose-captions: #8a8785;
+  --tw-prose-code: #adc7ff;
+  --tw-prose-pre-code: #e5e2e1;
+  --tw-prose-pre-bg: #0e0e0e;
+  --tw-prose-th-borders: rgba(65, 71, 84, 0.3);
+  --tw-prose-td-borders: rgba(65, 71, 84, 0.15);
+}
